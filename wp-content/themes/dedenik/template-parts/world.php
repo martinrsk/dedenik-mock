@@ -18,7 +18,6 @@ $landing = $landing_id ? get_post( $landing_id ) : null;
     if ( 'theatre' === $item['key'] ) { $has_theatre = true; }
 ?>
 <article class="world-card world-card-<?php echo esc_attr( $item['key'] ); ?>">
-<?php if ( 'podcast' === $item['key'] ) : ?><span class="world-podcast-new"><?php esc_html_e( 'NOVÉ', 'dedenik' ); ?></span><?php endif; ?>
 <?php
 $image = in_array( $item['key'], array( 'theatre', 'books' ), true ) ? '' : ( $item['image'] ? wp_get_attachment_image( $item['image'], 'medium', false, array( 'class' => 'world-image', 'alt' => 'radio' === $item['key'] ? 'Dagmar Ruščáková ve studiu Českého rozhlasu' : '', 'loading' => 'lazy' ) ) : '' );
 if ( 'podcast' === $item['key'] ) { $image = ''; }
