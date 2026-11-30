@@ -98,7 +98,7 @@
     position: fixed;
     inset: 0;
     display: grid;
-    grid-template-rows: auto minmax(0, 1fr) auto auto;
+    grid-template-rows: auto 1fr auto auto;
     width: 100%;
     height: 100dvh;
     max-width: none;
@@ -108,8 +108,35 @@
     background: #141210;
 }
 
+.photo-viewer.is-expanded .photo-viewer-frame {
+    position: absolute;
+    inset: 0;
+}
+
 .photo-viewer.is-expanded .photo-viewer-frame img {
     height: 100%;
+}
+
+.photo-viewer.is-expanded .photo-viewer-toolbar {
+    grid-row: 1;
+    position: relative;
+}
+
+.photo-viewer.is-expanded #photo-viewer-description {
+    grid-row: 3;
+    position: relative;
+    justify-self: center;
+    max-height: 20dvh;
+    overflow: auto;
+    overflow-wrap: anywhere;
+    padding: .25rem .5rem;
+    border-radius: .25rem;
+    background: rgb(0 0 0 / 80%);
+}
+
+.photo-viewer.is-expanded .photo-viewer-controls {
+    grid-row: 4;
+    position: relative;
 }
 
 .photo-viewer p {
